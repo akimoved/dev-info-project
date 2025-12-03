@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.akimoved</groupId>
+    <artifactId>empty-project</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>Empty Project</name>
+    <description>Test project for showing information about developers</description>
+
+    <!-- Информация о разработчиках -->
+    <developers>
+        <developer>
+            <id>ivanov</id>
+            <name>Иван Иванов</name>
+            <email>ivan.ivanov@example.com</email>
+            <url>https://github.com/ivanov</url>
+            <organization>Example Corp</organization>
+            <organizationUrl>https://example.com</organizationUrl>
+            <roles>
+                <role>architect</role>
+                <role>developer</role>
+            </roles>
+            <timezone>+3</timezone>
+            <properties>
+                <phone>+7-123-456-7890</phone>
+                <department>Backend Development</department>
+            </properties>
+        </developer>
+
+        <developer>
+            <id>petrov</id>
+            <name>Петр Петров</name>
+            <email>petr.petrov@example.com</email>
+            <url>https://github.com/petrov</url>
+            <organization>Example Corp</organization>
+            <organizationUrl>https://example.com</organizationUrl>
+            <roles>
+                <role>developer</role>
+                <role>tester</role>
+            </roles>
+            <timezone>+3</timezone>
+            <properties>
+                <phone>+7-098-765-4321</phone>
+                <department>QA Testing</department>
+            </properties>
+        </developer>
+
+        <developer>
+            <id>sidorov</id>
+            <name>Сидор Сидоров</name>
+            <email>sidor.sidorov@example.com</email>
+            <organization>Freelancer</organization>
+            <roles>
+                <role>consultant</role>
+            </roles>
+            <timezone>+5</timezone>
+        </developer>
+    </developers>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <build>
+        <plugins>
+            <!-- Подключение плагина для вывода информации о разработчиках -->
+            <plugin>
+                <groupId>org.akimoved</groupId>
+                <artifactId>MavenPlugin</artifactId>
+                <version>1.0-SNAPSHOT</version>
+                <executions>
+                    <execution>
+                        <id>show-devs</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>show-developers</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
